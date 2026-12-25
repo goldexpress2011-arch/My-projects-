@@ -121,15 +121,25 @@ export function ProfileEditorModal({ open, profile, onSave, onClose }: ProfileEd
               />
             </label>
             <label className="block space-y-1.5">
-              <span className="font-medium text-zinc-700">Location</span>
+              <span className="font-medium text-zinc-700">Phone</span>
               <input
-                type="text"
-                value={draft.location}
-                onChange={(e) => update('location', e.target.value)}
+                type="tel"
+                value={draft.phone}
+                onChange={(e) => update('phone', e.target.value)}
                 className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
               />
             </label>
           </div>
+
+          <label className="block space-y-1.5">
+            <span className="font-medium text-zinc-700">Location</span>
+            <input
+              type="text"
+              value={draft.location}
+              onChange={(e) => update('location', e.target.value)}
+              className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
+            />
+          </label>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block space-y-1.5">

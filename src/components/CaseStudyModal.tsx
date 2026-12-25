@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { X, Copy, Check, ArrowUpRight } from 'lucide-react';
-import type { CaseStudy } from '../lib/portfolioData';
+import type { CaseStudy, LabId } from '../lib/portfolioData';
 
 interface CaseStudyModalProps {
   study: CaseStudy | null;
   githubUrl: string;
   onClose: () => void;
-  onLaunchLab: (labId: CaseStudy['id']) => void;
+  onLaunchLab: (labId: LabId) => void;
 }
 
 type ModalTab = 'overview' | 'code' | 'interview';
@@ -106,23 +106,35 @@ export function CaseStudyModal({ study, githubUrl, onClose, onLaunchLab }: CaseS
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onLaunchLab(study.id);
-            }}
-            className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-800 whitespace-nowrap shrink-0"
-          >
-            Open Live Lab
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          {study.labId && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onLaunchLab(study.labId!);
+              }}
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-800 whitespace-nowrap shrink-0"
+            >
+              Open Live Lab
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
           {tab === 'overview' && (
             <>
+              {study.image && (
+                <div className="overflow-hidden rounded-xl bg-zinc-100">
+                  <img
+                    src={study.image}
+                    alt={study.imageAlt ?? study.title}
+                    referrerPolicy="no-referrer"
+                    className="aspect-video w-full object-cover"
+                  />
+                </div>
+              )}
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <h3 className="text-xs font-semibold text-zinc-500">Problem Statement</h3>
@@ -233,16 +245,18 @@ export function CaseStudyModal({ study, githubUrl, onClose, onLaunchLab }: CaseS
             >
               Close
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onLaunchLab(study.id);
-              }}
-              className="rounded-lg bg-zinc-950 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600"
-            >
-              Try Live Lab
-            </button>
+            {study.labId && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onLaunchLab(study.labId!);
+                }}
+                className="rounded-lg bg-zinc-950 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600"
+              >
+                Try Live Lab
+              </button>
+            )}
           </div>
         </div>
       </div>
